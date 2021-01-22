@@ -17,12 +17,14 @@ This client cannot handle the various front-end calls that needs to happen in or
 const clientId = '<my_client_id>'
 const clientSecret = '<my_client_secret>'
 
-const client = new OAuthClient(clientId, clientSecret);
+const client = new OAuthClient(clientId, clientSecret)
 ```
 
 ### Method Signatures
 
 - `async token(options: TokenOptions) : Promise<Token>`
+> Please refer to Calendly's v2 API documentation for more details:
+> **[Get Access Token](https://calendly.stoplight.io/docs/api-docs/reference/calendly-api/oauth.yaml/paths/~1oauth~1token/post)**
 
 ```typescript
 /**
@@ -35,10 +37,10 @@ const client = new OAuthClient(clientId, clientSecret);
 async token(options: TokenOptions) : Promise<Token>
 
 type TokenOptions = {
-  code?: string         // Only needed when grant type is authorization_code
-  grantType: GrantType  // OAuth grant type being used
-  redirectUri?: string  // Redirect URI that you defined for your app
-  refreshToken?: string // Only needed when grant type is refresh_token
+  code?: string
+  grantType: GrantType
+  redirectUri?: string
+  refreshToken?: string
 }
 
 // Supported OAuth Grant Types
@@ -48,18 +50,20 @@ enum GrantType {
 }
 
 type Token = {
-  accessToken: string,  // Access Token
-  createdAt: Date,      // Created At Date/Time
-  expiresIn: number,    // Seconds until Expiration
-  organization: string, // Organization URI
-  owner: string,        // Owner (User URI)
-  refreshToken: string, // Refresh Token
-  scope: string,        // Scope
-  tokenType: string     // Token Type
+  accessToken: string,
+  createdAt: Date,
+  expiresIn: number,
+  organization: string,
+  owner: string,
+  refreshToken: string,
+  scope: string,
+  tokenType: string
 }
 ```
 
 - `async introspect(token: string): Promise<IntrospectResponse>`
+> Please refer to Calendly's v2 API documentation for more details:
+> **[Introspect Access/Refresh Token](https://calendly.stoplight.io/docs/api-docs/reference/calendly-api/oauth.yaml/paths/~1oauth~1introspect/post)**
 ```typescript
 /**
   * Introspect an access/refresh token
@@ -68,22 +72,24 @@ type Token = {
 async introspect(token: string): Promise<IntrospectResponse>
 
 type IntrospectResponse = {
-  active: boolean       // Is Token Active
-  clientId: string      // Client ID
-  expiresAt: Date       // Expires At Date/Time
-  issuedAt: Date        // Issued At Date/Time
-  organization: string  // Organization URI
-  owner: string         // Owner (User URI)
-  scope: string         // Scope
-  tokenType: string     // Token Type
+  active: boolean
+  clientId: string
+  expiresAt: Date
+  issuedAt: Date
+  organization: string
+  owner: string
+  scope: string
+  tokenType: string
 }
 ```
 
 - `async revoke(token: string): Promise<void>`
+> Please refer to Calendly's v2 API documentation for more details:
+> **[Revoke Access/Refresh Token](https://calendly.stoplight.io/docs/api-docs/reference/calendly-api/oauth.yaml/paths/~1oauth~1revoke/post)**
 ```typescript
 /**
   * Revoke an access/refresh token
   * @param token - Can be either an Access Token or a Refresh Token
   */
-  async revoke(token: string): Promise<void>
+async revoke(token: string): Promise<void>
 ```
