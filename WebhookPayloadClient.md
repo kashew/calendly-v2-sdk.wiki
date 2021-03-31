@@ -20,3 +20,53 @@ const client = new WebhookPayloadClient(webhookSigningKey, tolerance)
 `async verify(webhookSignature: String, message: WebhookPayloadEntity): Promise<void>`
 > Calendly's v2 API Documentation:
 > **[Verify Webhook Signatures](https://calendly.stoplight.io/docs/api-docs/docs/D-API-Webhook-Signatures.md)**
+
+```typescript
+/**
+  * Creates a new Webhook Subscription
+  */
+async verify(webhookSignature: String, message: WebhookPayloadEntity): Promise<void>
+
+type WebhookPayload = {
+  event: WebhookSubscriptionEvent
+  createdAt: Date
+  payload: Invitee
+}
+
+type WebhookPayloadEntity = {
+  event: string
+  created_at: string
+  payload: InviteeEntity
+}
+
+enum WebhookSubscriptionEvent {
+  InviteeCreated = 'invitee.created',
+  InviteeCanceled = 'invitee.canceled'
+}
+
+type InviteeEntity = {
+  uri: string
+  email: string
+  name: string
+  status: string
+  questions_and_answers: QuestionAndAnswer[]
+  timezone: string
+  event: string
+  created_at: string
+  updated_at: string
+  tracking: {
+    utm_campaign: string
+    utm_source: string
+    utm_medium: string
+    utm_content: string
+    utm_term: string
+    salesforce_uuid: string
+  }
+  text_reminder_number: string
+  rescheduled: boolean
+  old_invitee: string
+  new_invitee: string
+  cancel_url: string
+  reschedule_url: string
+}
+```
