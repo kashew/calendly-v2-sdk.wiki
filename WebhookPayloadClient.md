@@ -69,4 +69,10 @@ type InviteeEntity = {
   cancel_url: string
   reschedule_url: string
 }
+
+type QuestionAndAnswer = {
+  question: string
+  answer: string
+  position: number
+}
 ```
